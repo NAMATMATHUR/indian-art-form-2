@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Indian Art Heritage Map - Namat Mathur</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link
+rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --terracotta: #b45f43;
+    --deep-brown: #3a2118;
+    --cream: #fbf5e9;
+    --light-cream: #fffaf1;
+    --gold: #c89b3c;
+    --text: #34251f;
+    --muted: #74665e;
+    --white: #ffffff;
+    --border: #eadcc7;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+/* =========================
+   STUDENT HEADER
+========================= */
+
+.student-header {
+    background: var(--deep-brown);
+    color: white;
+    text-align: center;
+    padding: 13px 20px;
+    letter-spacing: 0.5px;
+}
+
+.student-header strong {
+    color: #e6c66c;
+}
+
+.student-name {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.student-roll {
+    font-size: 13px;
+    opacity: 0.8;
+    margin-left: 10px;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+nav {
+    height: 72px;
+    background: rgba(255, 250, 241, 0.97);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--deep-brown);
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    margin-left: 28px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: var(--terracotta);
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 560px;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 50px;
+    padding: 70px 8%;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(200,155,60,0.18), transparent 30%),
+        radial-gradient(circle at 15% 80%, rgba(180,95,67,0.12), transparent 30%),
+        var(--cream);
+}
+
+.hero-text {
+    max-width: 650px;
+}
+
+.eyebrow {
+    color: var(--terracotta);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(55px, 7vw, 92px);
+    line-height: 0.95;
+    color: var(--deep-brown);
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--terracotta);
+}
+
+.hero-description {
+    max-width: 580px;
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 13px 23px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: var(--terracotta);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border: 1px solid var(--terracotta);
+    color: var(--terracotta);
+}
+
+.btn-outline:hover {
+    background: var(--terracotta);
+    color: white;
+}
+
+/* =========================
+   HERO ART
+========================= */
+
+.hero-art {
+    position: relative;
+    min-height: 390px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mandala {
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    border: 2px solid rgba(180,95,67,0.35);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mandala::before,
+.mandala::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(200,155,60,0.55);
+    border-radius: 50%;
+}
+
+.mandala::before {
+    width: 260px;
+    height: 260px;
+}
+
+.mandala::after {
+    width: 180px;
+    height: 180px;
+}
+
+.mandala-center {
+    width: 90px;
+    height: 90px;
+    background: var(--terracotta);
+    border-radius: 50%;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 38px;
+    box-shadow: 0 15px 40px rgba(180,95,67,0.3);
+}
+
+.floating-tag {
+    position: absolute;
+    background: white;
+    padding: 10px 15px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(58,33,24,0.12);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.tag-1 {
+    top: 15%;
+    left: 5%;
+}
+
+.tag-2 {
+    right: 2%;
+    top: 25%;
+}
+
+.tag-3 {
+    bottom: 15%;
+    left: 8%;
+}
+
+.tag-4 {
+    bottom: 10%;
+    right: 8%;
+}
+
+/* =========================
+   STATS
+========================= */
+
+.stats {
+    background: var(--deep-brown);
+    color: white;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 35px 8%;
+    gap: 20px;
+}
+
+.stat {
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.15);
+}
+
+.stat:last-child {
+    border-right: none;
+}
+
+.stat-number {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 42px;
+    color: #e6c66c;
+    font-weight: 700;
+}
+
+.stat-label {
+    font-size: 12px;
+    opacity: 0.75;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+.section {
+    padding: 90px 8%;
+}
+
+.section-header {
+    max-width: 720px;
+    margin-bottom: 40px;
+}
+
+.section-header h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 52px;
+    color: var(--deep-brown);
+    line-height: 1;
+    margin-bottom: 15px;
+}
+
+.section-header p {
+    color: var(--muted);
+}
+
+/* =========================
+   MAP
+========================= */
+
+.map-wrapper {
+    background: white;
+    padding: 15px;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(58,33,24,0.12);
+}
+
+#map {
+    width: 100%;
+    height: 620px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.leaflet-popup-content-wrapper {
+    border-radius: 12px;
+}
+
+.popup {
+    width: 260px;
+}
+
+.popup h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 23px;
+    color: var(--deep-brown);
+}
+
+.popup .region {
+    color: var(--terracotta);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.popup button {
+    border: none;
+    background: var(--terracotta);
+    color: white;
+    padding: 8px 13px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* =========================
+   SEARCH
+========================= */
+
+.search-box {
+    margin-bottom: 25px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 15px 18px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    font-family: inherit;
+    background: white;
+}
+
+.search-box input:focus {
+    border-color: var(--terracotta);
+}
+
+/* =========================
+   FILTERS
+========================= */
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.filter-btn {
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--text);
+    padding: 9px 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--terracotta);
+    color: white;
+    border-color: var(--terracotta);
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.art-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.art-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(58,33,24,0.07);
+    border: 1px solid var(--border);
+    transition: 0.3s;
+}
+
+.art-card:hover {
+    transform: translateY(-6px);
+}
+
+.art-image {
+    height: 180px;
+    overflow: hidden;
+}
+
+.art-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.art-card:hover img {
+    transform: scale(1.06);
+}
+
+.art-content {
+    padding: 18px;
+}
+
+.art-content h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 25px;
+    color: var(--deep-brown);
+}
+
+.art-location {
+    color: var(--terracotta);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.art-content p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.card-button {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--terracotta);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* =========================
+   DETAILS
+========================= */
+
+.details-section {
+    background: var(--light-cream);
+}
+
+.details-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 50px;
+    align-items: start;
+}
+
+.details-image {
+    position: sticky;
+    top: 100px;
+}
+
+.details-image img {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(58,33,24,0.12);
+}
+
+.details-content .badge {
+    display: inline-block;
+    background: rgba(180,95,67,0.1);
+    color: var(--terracotta);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.details-content h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 55px;
+    line-height: 1;
+    color: var(--deep-brown);
+    margin-bottom: 10px;
+}
+
+.details-content .location {
+    color: var(--terracotta);
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.info-block {
+    margin-bottom: 25px;
+}
+
+.info-block h4 {
+    color: var(--deep-brown);
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.info-block p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.feature {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.source-box {
+    border-left: 3px solid var(--terracotta);
+    padding-left: 15px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about {
+    background: var(--deep-brown);
+    color: white;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+
+.about h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 55px;
+    line-height: 1;
+    margin-bottom: 20px;
+}
+
+.about p {
+    opacity: 0.78;
+    font-size: 14px;
+}
+
+.about-box {
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.about-box h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: #e6c66c;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #24150f;
+    color: white;
+    padding: 35px 8%;
+    text-align: center;
+    font-size: 12px;
+}
+
+footer strong {
+    color: #e6c66c;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1000px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .art-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .details-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .details-image {
+        position: relative;
+        top: 0;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    nav {
+        padding: 0 5%;
+    }
+
+    nav .nav-links {
+        display: none;
+    }
+
+    .hero,
+    .section {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .art-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-art {
+        min-height: 300px;
+    }
+
+    .mandala {
+        width: 250px;
+        height: 250px;
+    }
+
+    .mandala::before {
+        width: 190px;
+        height: 190px;
+    }
+
+    .mandala::after {
+        width: 130px;
+        height: 130px;
+    }
+
+    #map {
+        height: 500px;
+    }
+
+    .student-header {
+        line-height: 1.5;
+    }
+
+    .student-roll {
+        display: block;
+        margin-left: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     STUDENT INFORMATION
+========================= -->
+
+<div class="student-header">
+
+    <span class="student-name">
+        <strong>NAME:</strong> NAMAT MATHUR
+    </span>
+
+    <span class="student-roll">
+        <strong>ROLL NO:</strong> RA2411029010062
+    </span>
+
+</div>
+
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav>
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            ✦
+        </div>
+
+        Indian Art Map
+
+    </div>
+
+    <div class="nav-links">
+
+        <a href="#map-section">
+            Explore Map
+        </a>
+
+        <a href="#traditions">
+            Art Traditions
+        </a>
+
+        <a href="#about">
+            About
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+    <div class="hero-text">
+
+        <div class="eyebrow">
+            Heritage • Culture • Art
+        </div>
+
+        <h1>
+            India's<br>
+            <span>Living</span> Canvas
+        </h1>
+
+        <p class="hero-description">
+
+            Explore the geographical spread of India's rich
+            artistic traditions through an interactive journey
+            across regions, communities and centuries of
+            cultural heritage.
+
+        </p>
+
+        <div class="hero-buttons">
+
+            <a
+                href="#map-section"
+                class="btn btn-primary"
+            >
+                Explore the Map →
+            </a>
+
+            <a
+                href="#traditions"
+                class="btn btn-outline"
+            >
+                View Art Traditions
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-art">
+
+        <div class="mandala">
+
+            <div class="mandala-center">
+                🎨
+            </div>
+
+        </div>
+
+        <div class="floating-tag tag-1">
+            Madhubani
+        </div>
+
+        <div class="floating-tag tag-2">
+            Pattachitra
+        </div>
+
+        <div class="floating-tag tag-3">
+            Warli
+        </div>
+
+        <div class="floating-tag tag-4">
+            Kalamkari
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     STATISTICS
+========================= -->
+
+<section class="stats">
+
+    <div class="stat">
+
+        <div class="stat-number">
+            08
+        </div>
+
+        <div class="stat-label">
+            Art Regions
+        </div>
+
+    </div>
+
+
+    <div class="stat">
+
+        <div class="stat-number">
+            08
+        </div>
+
+        <div class="stat-label">
+            Painting Traditions
+        </div>
+
+    </div>
+
+
+    <div class="stat">
+
+        <div class="stat-number">
+            28+
+        </div>
+
+        <div class="stat-label">
+            Cultural Themes
+        </div>
+
+    </div>
+
+
+    <div class="stat">
+
+        <div class="stat-number">
+            01
+        </div>
+
+        <div class="stat-label">
+            Interactive Map
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     MAP
+========================= -->
+
+<section
+    class="section"
+    id="map-section"
+>
+
+    <div class="section-header">
+
+        <div class="eyebrow">
+            Explore India
+        </div>
+
+        <h2>
+            Art Across the Map
+        </h2>
+
+        <p>
+
+            Click on any marker to discover the artistic
+            traditions, history and cultural significance
+            of that region.
+
+        </p>
+
+    </div>
+
+
+    <div class="map-wrapper">
+
+        <div id="map"></div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ART TRADITIONS
+========================= -->
+
+<section
+    class="section"
+    id="traditions"
+>
+
+    <div class="section-header">
+
+        <div class="eyebrow">
+            Regional Traditions
+        </div>
+
+        <h2>
+            Eight Artistic Stories
+        </h2>
+
+        <p>
+
+            From tribal traditions to royal miniature
+            paintings, each region tells a unique story
+            through art.
+
+        </p>
+
+    </div>
+
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search an art form or location..."
+            onkeyup="searchCards()"
+        >
+
+    </div>
+
+
+    <div class="filters">
+
+        <button
+            class="filter-btn active"
+            onclick="filterCards('all', this)"
+        >
+            All
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterCards('folk', this)"
+        >
+            Folk Art
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterCards('classical', this)"
+        >
+            Traditional Painting
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterCards('miniature', this)"
+        >
+            Miniature
+        </button>
+
+        <button
+            class="filter-btn"
+            onclick="filterCards('textile', this)"
+        >
+            Textile Art
+        </button>
+
+    </div>
+
+
+    <div
+        class="art-grid"
+        id="artGrid"
+    ></div>
+
+</section>
+
+
+<!-- =========================
+     DETAILS
+========================= -->
+
+<section
+    class="section details-section"
+    id="details"
+>
+
+    <div class="details-layout">
+
+
+        <div class="details-image">
+
+            <img
+                id="detailImage"
+                src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1000&q=80"
+                alt="Indian Art"
+            >
+
+        </div>
+
+
+        <div class="details-content">
+
+            <span
+                class="badge"
+                id="detailType"
+            >
+                TRADITIONAL ART
+            </span>
+
+
+            <h2 id="detailTitle">
+                Select an Art Tradition
+            </h2>
+
+
+            <div
+                class="location"
+                id="detailLocation"
+            >
+                Click a marker on the map to explore.
+            </div>
+
+
+            <div class="info-block">
+
+                <h4>
+                    📜 History
+                </h4>
+
+                <p id="detailHistory">
+                    Explore the map above to learn about
+                    the history and evolution of India's
+                    regional art traditions.
+                </p>
+
+            </div>
+
+
+            <div class="info-block">
+
+                <h4>
+                    🎨 Characteristics
+                </h4>
+
+                <div
+                    class="features"
+                    id="detailFeatures"
+                ></div>
+
+            </div>
+
+
+            <div class="info-block">
+
+                <h4>
+                    🏛️ Cultural Significance
+                </h4>
+
+                <p id="detailCulture">
+
+                    Each Indian art tradition reflects
+                    the culture, beliefs and everyday
+                    life of its region.
+
+                </p>
+
+            </div>
+
+
+            <div class="info-block">
+
+                <h4>
+                    👨‍🎨 Artists & Tradition
+                </h4>
+
+                <p id="detailArtists">
+
+                    Traditional Indian art is often
+                    preserved and passed down through
+                    generations of artist communities.
+
+                </p>
+
+            </div>
+
+
+            <div class="info-block">
+
+                <h4>
+                    📚 Sources
+                </h4>
+
+                <div
+                    class="source-box"
+                    id="detailSources"
+                >
+
+                    Ministry of Culture, Government of India
+                    and relevant museum/cultural heritage resources.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section
+    class="section about"
+    id="about"
+>
+
+    <div class="about-grid">
+
+
+        <div>
+
+            <div class="eyebrow">
+                About the Project
+            </div>
+
+            <h2>
+                Mapping India's Artistic Heritage
+            </h2>
+
+            <p>
+
+                This interactive digital map explores the
+                geographical spread of important Indian
+                regional painting traditions.
+
+                It connects places with their artistic
+                identity and provides historical and cultural
+                context for each tradition.
+
+            </p>
+
+        </div>
+
+
+        <div class="about-box">
+
+            <h3>
+                Why an Interactive Map?
+            </h3>
+
+            <p>
+
+                Art is deeply connected to place.
+                Climate, religion, community traditions,
+                royal patronage and local materials have
+                influenced the development of different
+                artistic styles across India.
+
+            </p>
+
+            <br>
+
+            <p>
+
+                By combining geographical information
+                with visual storytelling, this map makes
+                Indian art history more engaging,
+                accessible and educational.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <p>
+
+        <strong>
+            Indian Art Heritage Map
+        </strong>
+
+        • Interactive Art Map Project
+
+    </p>
+
+    <p>
+        Student: Namat Mathur
+        | Roll No: RA2411029010062
+    </p>
+
+</footer>
+
+
+<!-- LEAFLET JS -->
+
+<script
+src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+
+
+<script>
+
+/* =========================================
+   ART DATA
+========================================= */
+
+const artData = [
+
+{
+    id: 1,
+
+    title: "Madhubani Painting",
+
+    location: "Madhubani, Bihar",
+
+    type: "Folk Art",
+
+    category: "folk",
+
+    lat: 26.35,
+
+    lng: 86.07,
+
+    image:
+    "https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1000&q=80",
+
+    history:
+    "Madhubani painting, also known as Mithila painting, is a traditional folk art associated with the Mithila region of Bihar. It was traditionally practiced by women who decorated walls and floors of homes during weddings, festivals and religious occasions. Over time, the tradition expanded to paper, cloth and canvas.",
+
+    features: [
+        "Bold outlines",
+        "Geometric patterns",
+        "Floral motifs",
+        "Mythological themes",
+        "Nature imagery",
+        "Decorative borders"
+    ],
+
+    culture:
+    "Madhubani art represents the cultural identity, traditions and religious beliefs of the Mithila region. Its subjects often include Hindu deities, nature, festivals and important events in community life.",
+
+    artists:
+    "The tradition has historically been preserved within families and artist communities. Contemporary Madhubani artists have helped bring the tradition to national and international audiences.",
+
+    sources:
+    "Ministry of Culture, Government of India; museum collections; cultural heritage resources."
+},
+
+
+{
+    id: 2,
+
+    title: "Rajasthani Miniature Painting",
+
+    location: "Jaipur, Rajasthan",
+
+    type: "Miniature Painting",
+
+    category: "miniature",
+
+    lat: 26.9124,
+
+    lng: 75.7873,
+
+    image:
+    "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1000&q=80",
+
+    history:
+    "Rajasthani miniature painting developed under the patronage of Rajput courts and evolved into several regional schools, including Mewar, Marwar, Bundi, Kota and Jaipur. These paintings were used to illustrate religious stories, courtly life, hunting scenes and royal events.",
+
+    features: [
+        "Fine details",
+        "Bright colours",
+        "Decorative borders",
+        "Royal themes",
+        "Religious stories",
+        "Detailed landscapes"
+    ],
+
+    culture:
+    "Rajasthani miniature traditions reflect the royal history, religious beliefs and cultural life of Rajasthan. The paintings provide visual records of court life, festivals, mythology and nature.",
+
+    artists:
+    "The paintings were traditionally produced by hereditary court artists and workshops associated with different Rajput kingdoms.",
+
+    sources:
+    "Ministry of Culture, Government of India; National Museum; museum and cultural heritage resources."
+},
+
+
+{
+    id: 3,
+
+    title: "Pattachitra",
+
+    location: "Raghurajpur, Odisha",
+
+    type: "Traditional Painting",
+
+    category: "classical",
+
+    lat: 19.89,
+
+    lng: 85.62,
+
+    image:
+    "https://images.unsplash.com/photo-1577083288073-40892c0860a4?auto=format&fit=crop&w=1000&q=80",
+
+    history:
+    "Pattachitra is a traditional painting style of Odisha closely associated with the Jagannath tradition of Puri. Raghurajpur is a renowned heritage crafts village where generations of artists have practiced and preserved this art form.",
+
+    features: [
+        "Detailed line work",
+        "Decorative borders",
+        "Mythological stories",
+        "Jagannath themes",
+        "Natural colours",
+        "Structured compositions"
+    ],
+
+    culture:
+    "Pattachitra represents Odisha's religious and artistic heritage. Traditional paintings frequently portray Lord Jagannath, Krishna and stories from Hindu mythology.",
+
+    artists:
+    "Artists belonging to hereditary craft communities in Raghurajpur have preserved the tradition through generations.",
+
+    sources:
+    "Odisha Tourism; Ministry of Culture, Government of India; cultural heritage resources."
+},
+
+
+{
+    id: 4,
+
+    title: "Warli Painting",
+
+    location: "Maharashtra",
+
+    type: "Folk Art",
+
+    category: "folk",
+
+    lat: 19.75,
+
+    lng: 72.85,
+
+    image:
+    "https://images.unsplash.com/photo-1549490349-8643362247b5?auto=format&fit=crop&w=1000&q=80",
+
+    history:
+    "Warli painting is associated with the Warli tribal communities of Maharashtra. Traditionally, paintings were created on house walls during important social and ceremonial occasions.",
+
+    features: [
+        "Geometric figures",
+        "Triangles",
+        "Circles",
+        "Village life",
+        "Nature",
+        "Dance scenes"
+    ],
+
+    culture:
+    "Warli art visually represents community life, nature, farming, festivals and traditional beliefs. Its simple geometric language has become one of India's best-known folk-art styles.",
+
+    artists:
+    "Warli painting has traditionally been preserved within Warli communities and passed from one generation to another.",
+
+    sources:
+    "Ministry of Culture, Government of India; tribal art and cultural heritage resources."
+},
+
+
+{
+    id: 5,
+
+    title: "Tanjore Painting",
+
+    location: "Thanjavur, Tamil Nadu",
+
+    type: "Traditional Painting",
+
+    category: "classical",
+
+    lat: 10.787,
+
+    lng: 79.1378,
+
+    image:
+    "https://images.unsplash.com/photo-1577083288073-40892c0860a4?auto=format&fit=crop&w=1000&q=80",
+
+    history:
+    "Tanjore painting developed around Thanjavur in Tamil Nadu and received significant patronage during the Maratha period. The tradition became particularly associated with devotional and religious paintings.",
+
+    features: [
+        "Gold foil",
+        "Rich colours",
+        "Raised decoration",
+        "Religious themes",
+        "Strong outlines",
+        "Ornamental details"
+    ],
+
+    culture:
+    "Tanjore painting combines visual art, craftsmanship and religious devotion. Its distinctive use of gold foil and raised ornamental work gives the paintings their characteristic appearance.",
+
+    artists:
+    "The tradition has been preserved by generations of specialized painters and artisan families in the Thanjavur region.",
+
+    sources:
+    "Government of Tamil Nadu; Ministry of Culture, Government of India; museum resources."
+},
+
+
+{
+    id: 6,
+
+    title: "Kalamkari",
+
+    location: "Srikalahasti, Andhra Pradesh",
+
+    type: "Textile Art",
+
+    category: "textile",
+
+    lat: 13.749,
+
+    lng: 79.698,
+
+    image:
+    "https://images.unsplash.com/photo-1604881988758-f76ad2f7aac1?auto=format&fit=crop&w=1000&q=80",
+
+    history:
+    "Kalamkari is a traditional textile and painting art form associated with Andhra Pradesh. The Srikalahasti tradition is particularly known for hand-painted textiles created using a pen-like tool called a kalam.",
+
+    features: [
+        "Hand drawing",
+        "Natural dyes",
+        "Floral motifs",
+        "Mythological stories",
+        "Textile painting",
+        "Fine line work"
+    ],
+
+    culture:
+    "Kalamkari combines textile craftsmanship with religious storytelling. The Srikalahasti tradition is particularly known for narrative compositions and freehand drawing.",
+
+    artists:
+    "Kalamkari traditions have been maintained by artisan communities in Andhra Pradesh through generations of textile and painting knowledge.",
+
+    sources:
+    "Ministry of Textiles, Government of India; Andhra Pradesh cultural resources; museum collections."
+},
+
+
+{
+    id: 7,
+
+    title: "Kangra Miniature Painting",
+
+    location: "Kangra, Himachal Pradesh",
+
+    type: "Miniature Painting",
+
+    category: "miniature",
+
+    lat: 32.1,
+
+    lng: 76.27,
+
+    image:
+    "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1000&q=80",
+
+    history:
+    "Kangra painting developed in the Himalayan region and reached a high level of refinement during the eighteenth century under the patronage of the Kangra rulers. It forms an important part of the Pahari miniature tradition.",
+
+    features: [
+        "Delicate lines",
+        "Soft colours",
+        "Natural landscapes",
+        "Radha-Krishna themes",
+        "Poetic scenes",
+        "Graceful figures"
+    ],
+
+    culture:
+    "Kangra paintings are particularly known for devotional and romantic themes, especially stories of Radha and Krishna. The landscapes also reflect the natural beauty of the Himalayan region.",
+
+    artists:
+    "Kangra paintings were created by hereditary miniature painters working under royal patronage in the Himalayan hill states.",
+
+    sources:
+    "Ministry of Culture, Government of India; Himachal Pradesh cultural resources; museum collections."
+},
+
+
+{
+    id: 8,
+
+    title: "Gond Painting",
+
+    location: "Madhya Pradesh",
+
+    type: "Folk Art",
+
+    category: "folk",
+
+    lat: 23.25,
+
+    lng: 77.41,
+
+    image:
+    "https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=1000&q=80",
+
+    history:
+    "Gond painting is associated with the Gond tribal communities of central India, particularly Madhya Pradesh. Traditionally, Gond communities decorated walls and floors with paintings connected to festivals, rituals and everyday life.",
+
+    features: [
+        "Nature themes",
+        "Animals",
+        "Birds",
+        "Dots and lines",
+        "Repetitive patterns",
+        "Organic forms"
+    ],
+
+    culture:
+    "Gond art expresses the community's close relationship with nature, spirituality and everyday life. Traditional visual elements have evolved into a widely recognized contemporary form of Indian tribal art.",
+
+    artists:
+    "Gond art has been preserved by generations of Gond artists and communities. Several contemporary artists have helped bring Gond painting to wider audiences.",
+
+    sources:
+    "Ministry of Culture, Government of India; tribal art resources; museum collections."
+}
+
+];
+
+
+/* =========================================
+   CREATE MAP
+========================================= */
+
+const map = L.map("map").setView(
+    [22.5, 79.0],
+    5
+);
+
+
+L.tileLayer(
+    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+        attribution:
+        "&copy; OpenStreetMap contributors"
+    }
+).addTo(map);
+
+
+/* =========================================
+   CUSTOM MARKER
+========================================= */
+
+const markerIcon = L.divIcon({
+
+    className: "custom-marker",
+
+    html: `
+        <div style="
+            width:34px;
+            height:34px;
+            background:#b45f43;
+            border:3px solid white;
+            border-radius:50% 50% 50% 0;
+            transform:rotate(-45deg);
+            box-shadow:0 5px 12px rgba(0,0,0,.25);
+        ">
+
+            <div style="
+                width:9px;
+                height:9px;
+                background:white;
+                border-radius:50%;
+                position:absolute;
+                top:9px;
+                left:9px;
+            "></div>
+
+        </div>
+    `,
+
+    iconSize: [34,34],
+
+    iconAnchor: [17,34],
+
+    popupAnchor: [0,-32]
+
+});
+
+
+/* =========================================
+   ADD MAP MARKERS
+========================================= */
+
+artData.forEach(art => {
+
+    const marker = L.marker(
+        [art.lat, art.lng],
+        {
+            icon: markerIcon
+        }
+    ).addTo(map);
+
+
+    marker.bindPopup(`
+
+        <div class="popup">
+
+            <h3>
+                ${art.title}
+            </h3>
+
+            <div class="region">
+                📍 ${art.location}
+            </div>
+
+            <p>
+                ${art.history.substring(0,145)}...
+            </p>
+
+            <button
+                onclick="showDetails(${art.id})"
+            >
+                Explore Full Story →
+            </button>
+
+        </div>
+
+    `);
+
+});
+
+
+/* =========================================
+   SHOW DETAILS
+========================================= */
+
+function showDetails(id) {
+
+    const art =
+        artData.find(
+            item => item.id === id
+        );
+
+    if (!art) return;
+
+
+    document.getElementById(
+        "detailImage"
+    ).src = art.image;
+
+
+    document.getElementById(
+        "detailTitle"
+    ).textContent = art.title;
+
+
+    document.getElementById(
+        "detailLocation"
+    ).textContent =
+        "📍 " + art.location;
+
+
+    document.getElementById(
+        "detailType"
+    ).textContent =
+        art.type.toUpperCase();
+
+
+    document.getElementById(
+        "detailHistory"
+    ).textContent =
+        art.history;
+
+
+    document.getElementById(
+        "detailCulture"
+    ).textContent =
+        art.culture;
+
+
+    document.getElementById(
+        "detailArtists"
+    ).textContent =
+        art.artists;
+
+
+    document.getElementById(
+        "detailSources"
+    ).textContent =
+        art.sources;
+
+
+    const featureContainer =
+        document.getElementById(
+            "detailFeatures"
+        );
+
+
+    featureContainer.innerHTML = "";
+
+
+    art.features.forEach(
+        feature => {
+
+            const span =
+                document.createElement("span");
+
+
+            span.className =
+                "feature";
+
+
+            span.textContent =
+                feature;
+
+
+            featureContainer.appendChild(
+                span
+            );
+
+        }
+    );
+
+
+    document
+        .getElementById("details")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
+}
+
+
+/* =========================================
+   CREATE CARDS
+========================================= */
+
+function renderCards(
+    data = artData
+) {
+
+    const grid =
+        document.getElementById(
+            "artGrid"
+        );
+
+
+    grid.innerHTML = "";
+
+
+    data.forEach(art => {
+
+        const card =
+            document.createElement(
+                "div"
+            );
+
+
+        card.className =
+            "art-card";
+
+
+        card.innerHTML = `
+
+            <div class="art-image">
+
+                <img
+                    src="${art.image}"
+                    alt="${art.title}"
+                    loading="lazy"
+                >
+
+            </div>
+
+
+            <div class="art-content">
+
+                <div class="art-location">
+                    ${art.location}
+                </div>
+
+                <h3>
+                    ${art.title}
+                </h3>
+
+                <p>
+                    ${art.history.substring(0,125)}...
+                </p>
+
+                <span
+                    class="card-button"
+                    onclick="showDetails(${art.id})"
+                >
+                    Discover tradition →
+                </span>
+
+            </div>
+
+        `;
+
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+renderCards();
+
+
+/* =========================================
+   FILTER
+========================================= */
+
+function filterCards(
+    category,
+    button
+) {
+
+    document
+        .querySelectorAll(".filter-btn")
+        .forEach(btn => {
+
+            btn.classList.remove(
+                "active"
+            );
+
+        });
+
+
+    button.classList.add(
+        "active"
+    );
+
+
+    if (category === "all") {
+
+        renderCards(artData);
+
+    }
+
+    else {
+
+        const filtered =
+            artData.filter(
+                art =>
+                    art.category === category
+            );
+
+
+        renderCards(filtered);
+
+    }
+
+}
+
+
+/* =========================================
+   SEARCH
+========================================= */
+
+function searchCards() {
+
+    const query =
+        document
+            .getElementById(
+                "searchInput"
+            )
+            .value
+            .toLowerCase();
+
+
+    const results =
+        artData.filter(
+            art =>
+
+                art.title
+                    .toLowerCase()
+                    .includes(query)
+
+                ||
+
+                art.location
+                    .toLowerCase()
+                    .includes(query)
+
+                ||
+
+                art.type
+                    .toLowerCase()
+                    .includes(query)
+
+        );
+
+
+    renderCards(results);
+
+}
+
+
+/* =========================================
+   DEFAULT DETAILS
+========================================= */
+
+showDetails(1);
+
+</script>
+
+</body>
+</html>
